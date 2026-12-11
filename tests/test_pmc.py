@@ -67,6 +67,7 @@ class ProjectCase(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name) / "proj"
         self.root.mkdir()
+        self.root = self.root.resolve()  # macOS /var -> /private/var, Windows 8.3 short names
         (self.root / ".git").mkdir()
         self._env = {k: os.environ.pop(k) for k in ("PMC_PROJECT", "PMC_DB") if k in os.environ}
         self.m = Memory(self.root)
