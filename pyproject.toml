@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-memory-core"
+version = "2.0.0"
+description = "PMC (Project Memory Core): long-term memory for software projects. Decisions, lessons, why-notes and conventions, served over MCP and a CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abdalla Dawoud" }]
+keywords = ["mcp", "model-context-protocol", "mcp-server", "project-memory", "decision-log", "adr", "developer-tools", "sqlite"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "mcp>=1.10",
+    "typing_extensions>=4.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/Abdullah-Dawoud/PMC"
+Documentation = "https://github.com/Abdullah-Dawoud/PMC#readme"
+Issues = "https://github.com/Abdullah-Dawoud/PMC/issues"
+Changelog = "https://github.com/Abdullah-Dawoud/PMC/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pmc = "pmc.cli:main"
+pmc-mcp = "pmc.server:main"
+
+[tool.setuptools.packages.find]
+include = ["pmc*"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741", "B008", "E501"]  # the formatter owns line length
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
