@@ -6,8 +6,8 @@ Only the latest release receives security fixes.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for security problems. Use GitHub's
-[private vulnerability reporting](https://github.com/Abdullah-Dawoud/PMC/security/advisories/new) instead.
+Please do not post details of a security problem in a public issue. Instead, open an issue titled
+"Security contact request" without any details, and you will be given a private way to send the report.
 You will get an answer within a few days.
 
 ## Scope notes
