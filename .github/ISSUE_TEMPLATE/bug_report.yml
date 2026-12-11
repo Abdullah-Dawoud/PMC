@@ -1,0 +1,57 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. Please fill in as much as you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. pmc init
+        2. pmc decide ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or error
+      description: Paste the full output. For the MCP server, include what the client logged.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: PMC version
+      description: Output of `pmc --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - CLI
+        - MCP server (Claude Code)
+        - MCP server (Claude Desktop)
+        - MCP server (Cursor)
+        - MCP server (VS Code)
+        - MCP server (other client)
+        - Python API
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and `pip show mcp` version
+      placeholder: macOS 15, Python 3.12, mcp 1.x
